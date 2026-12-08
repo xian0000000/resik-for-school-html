@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resik for School - Presentasi Booth ICCF</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRCode.js Library untuk menghasilkan QR Code asli yang bisa di-scan -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+            background-color: #064e3b;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Animasi Slide & Elemen */
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03) translateY(15px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
+        }
+
+        /* Animasi Floating Background Blobs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(5deg); }
+        }
+        .animate-blob {
+            animation: floatSlow 12s ease-in-out infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        /* Staggered Entrance saat slide aktif */
+        .slide.active .stagger-1 { animation: fadeUp 0.6s ease-out 0.15s both; }
+        .slide.active .stagger-2 { animation: fadeUp 0.6s ease-out 0.3s both; }
+        .slide.active .stagger-3 { animation: fadeUp 0.6s ease-out 0.45s both; }
+        .slide.active .stagger-4 { animation: fadeUp 0.6s ease-out 0.6s both; }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .glass-dark {
+            background: rgba(6, 78, 59, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Blend logo putih agar menyatu bersih di latar terang */
+        .logo-blend {
+            mix-blend-mode: multiply;
+        }
+
+        /* Custom Scrollbar hide */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen relative bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-100 text-slate-800">
+
+    <!-- =====================================================================
+         DEFINISI MASTER SVG LOGO RESIK FOR SCHOOLING (SESUAI REFERENSI 100%)
+         ===================================================================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="resik-schooling-logo" viewBox="0 0 360 350">
+            <defs>
+                <!-- Gradasi Daun Kiri (Hijau Zaitun / Lumut dengan cahaya hangat kuning-emas di tepi kiri) -->
+                <linearGradient id="leafLeftGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+                    <stop offset="0%" stop-color="#8c9a5b"/>
+                    <stop offset="28%" stop-color="#4e6b43"/>
+                    <stop offset="70%" stop-color="#2b4c36"/>
+                    <stop offset="100%" stop-color="#193326"/>
+                </linearGradient>
+
+                <!-- Gradasi Daun Kanan (Hijau Zamrud / Teal Tua dengan kilau cahaya di kanan atas) -->
+                <linearGradient id="leafRightGrad" x1="20%" y1="10%" x2="90%" y2="90%">
+                    <stop offset="0%" stop-color="#174d44"/>
+                    <stop offset="45%" stop-color="#287a6e"/>
+                    <stop offset="75%" stop-color="#56a89a"/>
+                    <stop offset="100%" stop-color="#164e45"/>
+                </linearGradient>
+
+                <!-- Gradasi Teks RESIK (Dark Forest Green Textured Look) -->
+                <linearGradient id="resikTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#45665d"/>
+                    <stop offset="45%" stop-color="#26473f"/>
+                    <stop offset="100%" stop-color="#152e28"/>
+                </linearGradient>
+
+                <!-- Gradasi Topi Toga -->
+                <linearGradient id="togaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#475569"/>
+                    <stop offset="50%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+
+                <!-- Bayangan Halus Logo -->
+                <filter id="softLogoShadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f2922" flood-opacity="0.22"/>
+                </filter>
+            </defs>
+
+            <!-- 1. DAUN KIRI (Lebih kecil, miring ke kiri, berurat & bertetes embun) -->
+            <g filter="url(#softLogoShadow)">
+                <!-- Badan Daun Kiri -->
+                <path d="M 164 252 C 138 225, 76 195, 72 130 C 69 85, 92 52, 108 38 C 134 56, 174 102, 178 162 C 180 198, 172 232, 164 252 Z" fill="url(#leafLeftGrad)" stroke="#233b2b" stroke-width="1.2"/>
+                <!-- Tulang Tengah Daun Kiri -->
+                <path d="M 163 248 Q 134 150 108 42" fill="none" stroke="#a3b87c" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                <!-- Urat-urat Samping Daun Kiri -->
+                <g stroke="#8da668" stroke-width="1.15" fill="none" opacity="0.55" stroke-linecap="round">
+                    <path d="M 154 218 Q 124 202 104 185"/>
+                    <path d="M 148 195 Q 112 175 88 152"/>
+                    <path d="M 141 170 Q 104 148 80 124"/>
+                    <path d="M 134 144 Q 100 120 82 96"/>
+                    <path d="M 126 116 Q 98 94 88 74"/>
+                    <path d="M 118 88 Q 100 72 98 56"/>
+                    <path d="M 155 215 Q 168 196 174 176"/>
+                    <path d="M 148 190 Q 165 168 174 144"/>
+                    <path d="M 140 162 Q 158 138 166 114"/>
+                    <path d="M 131 132 Q 148 110 154 88"/>
+                    <path d="M 121 102 Q 134 84 138 68"/>
+                </g>
+                <!-- Tetesan Embun Daun Kiri -->
+                <ellipse cx="96" cy="146" rx="3.2" ry="4.5" transform="rotate(-15 96 146)" fill="#d9e8c3" opacity="0.55"/>
+                <circle cx="95" cy="144.5" r="1.2" fill="#ffffff" opacity="0.85"/>
+                <ellipse cx="114" cy="175" rx="2.6" ry="3.8" transform="rotate(-20 114 175)" fill="#d9e8c3" opacity="0.5"/>
+                <circle cx="113" cy="173.8" r="1" fill="#ffffff" opacity="0.8"/>
+            </g>
+
+            <!-- 2. DAUN KANAN (Lebih besar & tinggi, miring ke kanan, hijau zamrud/teal) -->
+            <g filter="url(#softLogoShadow)">
+                <!-- Badan Daun Kanan -->
+                <path d="M 171 262 C 154 218, 150 142, 184 82 C 206 42, 238 18, 256 8 C 274 44, 286 105, 266 168 C 248 222, 202 246, 171 262 Z" fill="url(#leafRightGrad)" stroke="#13423a" stroke-width="1.2"/>
+                <!-- Kilau Cahaya Tepi Kanan -->
+                <path d="M 254 14 C 270 48, 279 104, 260 164 C 244 212, 206 238, 177 254" fill="none" stroke="#8ce0d0" stroke-width="2.2" opacity="0.45"/>
+                <!-- Tulang Tengah Daun Kanan -->
+                <path d="M 172 258 Q 208 134 254 12" fill="none" stroke="#85d6c7" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+                <!-- Urat-urat Samping Daun Kanan -->
+                <g stroke="#78cfc0" stroke-width="1.25" fill="none" opacity="0.58" stroke-linecap="round">
+                    <path d="M 181 224 Q 168 192 164 162"/>
+                    <path d="M 190 194 Q 174 158 172 124"/>
+                    <path d="M 201 162 Q 184 124 186 90"/>
+                    <path d="M 213 130 Q 198 94 204 62"/>
+                    <path d="M 226 96 Q 214 66 224 40"/>
+                    <path d="M 239 64 Q 232 42 240 24"/>
+                    <path d="M 183 220 Q 218 206 244 186"/>
+                    <path d="M 192 190 Q 232 174 260 148"/>
+                    <path d="M 202 158 Q 242 140 268 112"/>
+                    <path d="M 214 126 Q 250 106 270 78"/>
+                    <path d="M 226 94 Q 254 74 266 48"/>
+                    <path d="M 239 62 Q 256 46 260 28"/>
+                </g>
+                <!-- Tetesan Embun Daun Kanan -->
+                <ellipse cx="235" cy="128" rx="3.8" ry="5.2" transform="rotate(18 235 128)" fill="#b2f0e4" opacity="0.5"/>
+                <circle cx="234" cy="126.2" r="1.4" fill="#ffffff" opacity="0.9"/>
+                <ellipse cx="247" cy="144" rx="2.8" ry="3.8" transform="rotate(15 247 144)" fill="#b2f0e4" opacity="0.45"/>
+                <circle cx="246" cy="142.8" r="1" fill="#ffffff" opacity="0.85"/>
+                <ellipse cx="216" cy="176" rx="3.2" ry="4.4" transform="rotate(22 216 176)" fill="#b2f0e4" opacity="0.45"/>
+                <circle cx="215" cy="174.5" r="1.1" fill="#ffffff" opacity="0.8"/>
+            </g>
+
+            <!-- 3. SIMBOL DAUR ULANG (3 Panah Recycle Transparan di Tengah Pertemuan Daun) -->
+            <g transform="translate(178, 152) scale(0.88)" fill="#a8e6cf" opacity="0.46">
+                <!-- Panah Atas -->
+                <path d="M -8 -26 L 8 -26 L 16 -12 L 22 -16 L 13 -2 L -2 -3 L 4 -7 L -2 -17 L -13 -17 Z"/>
+                <!-- Panah Kanan Bawah -->
+                <path d="M 22 4 L 14 18 L -2 18 L -2 25 L -13 13 L -2 1 L -2 8 L 9 8 L 14 -1 Z"/>
+                <!-- Panah Kiri -->
+                <path d="M -18 14 L -26 0 L -18 -14 L -24 -18 L -8 -18 L -1 -4 L -7 -8 L -13 2 L -8 10 Z"/>
+            </g>
+
+            <!-- 4. TEKS UTAMA "RESIK" -->
+            <g filter="url(#softLogoShadow)">
+                <text x="180" y="302" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="66" letter-spacing="4" fill="url(#resikTextGrad)" stroke="#122923" stroke-width="1">RESIK</text>
+            </g>
+
+            <!-- 5. SILUET PELAJAR BERJONGKOK DI ATAS HURUF "R" (Kiri Atas R) -->
+            <g transform="translate(74, 224)" fill="#24473d">
+                <!-- Kepala -->
+                <circle cx="13" cy="6" r="4.2"/>
+                <!-- Tas Ransel Sekolah -->
+                <path d="M 6 11 C 3 12, 2 18, 5 21 L 9 20 L 9 11 Z" fill="#5c4033"/>
+                <!-- Tubuh & Lengan Menjangkau ke Bawah -->
+                <path d="M 10 11 C 15 10, 19 13, 21 18 L 25 23 L 22 25 L 17 20 L 15 22 L 19 27 L 12 28 L 7 24 C 6 20, 7 14, 10 11 Z"/>
+                <!-- Objek / Sampah / Bibit Kecil di Bawah Tangan -->
+                <ellipse cx="26" cy="26.5" rx="3.2" ry="1.6" fill="#2d5a4c"/>
+            </g>
+
+            <!-- 6. TOPI TOGA WISUDA DI SUDUT KANAN ATAS HURUF "K" + TASSEL MELAYANG -->
+            <g transform="translate(264, 228)">
+                <!-- Papan Atas Topi Toga (Mortarboard) miring -->
+                <polygon points="0,8 24,2 44,14 20,21" fill="url(#togaGrad)" stroke="#0f172a" stroke-width="0.8"/>
+                <!-- Bagian Kepala Topi -->
+                <path d="M 9 15 L 9 23 C 14 27, 25 27, 30 23 L 30 16 L 20 20 Z" fill="#1e293b"/>
+                <!-- Kancing Tengah & Tali Tassel Melayang ke Kanan -->
+                <circle cx="22" cy="11" r="1.5" fill="#94a3b8"/>
+                <path d="M 22 11 Q 36 12 48 16" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Rumbai Tassel di Ujung Kanan -->
+                <path d="M 48 16 L 54 20 L 46 21 Z" fill="#0f172a"/>
+            </g>
+
+            <!-- 7. SUB-TEKS "FOR SCHOOLING" DI BAWAH -->
+            <text x="180" y="334" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="700" font-size="22.5" letter-spacing="3.5" fill="#1b433a">FOR SCHOOLING</text>
+        </symbol>
+    </svg>
+
+    <!-- Dekorasi Latar Belakang Dinamis -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] bg-teal-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] bg-lime-300/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        <!-- Grid Pattern Halus -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTYsIDE4NSwgMTI5LCAwLjEyKSIvPjwvc3ZnPg==')]"></div>
+    </div>
+
+    <!-- Top Progress Bar (Auto-Play Indicator) -->
+    <div class="fixed top-0 left-0 right-0 h-2 bg-emerald-950/10 z-50">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-lime-500 transition-all duration-100 ease-linear w-0"></div>
+    </div>
+
+    <!-- Header / Branding Bar (Selalu Tampil dengan Logo Referensi) -->
+    <header class="fixed top-4 left-6 right-6 z-40 flex items-center justify-between pointer-events-none">
+        <div class="flex items-center gap-3 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-sm border border-emerald-100 pointer-events-auto">
+            <svg class="h-12 w-12 shrink-0" role="img" aria-label="Logo Resik for Schooling">
+                <use href="#resik-schooling-logo"></use>
+            </svg>
+            <div class="border-l border-slate-200 pl-3">
+                <div class="font-display font-bold text-slate-900 text-sm md:text-base leading-tight">Resik for Schooling</div>
+                <div class="text-xs font-semibold text-emerald-700">Bank Sampah TP2 x Etos</div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Badge Event ICCF -->
+            <div class="hidden sm:flex items-center gap-2 glass-card px-4 py-2 rounded-2xl shadow-sm border border-emerald-200/80">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs md:text-sm font-bold text-emerald-900 tracking-wide">ICCF BOOTH SHOWCASE</span>
+            </div>
+            <!-- Indikator Slide -->
+            <div class="glass-card px-4 py-2 rounded-2xl shadow-sm font-display font-bold text-sm text-slate-700">
+                <span id="currentSlideNum" class="text-emerald-600">01</span> / <span id="totalSlideNum">08</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTAINER SLIDE PRESENTASI (16:9 OPTIMIZED FOR LARGE TV DISPLAY)
+         ===================================================================== -->
+    <main id="slidesContainer" class="relative w-full h-full z-10">
+
+        <!-- SLIDE 1: HERO / COVER DENGAN LOGO REFERENSI & DEVICE PREVIEW -->
+        <section class="slide active flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="9000">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Kolom Kiri: Teks Utama -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100/90 border border-emerald-300 text-emerald-800 font-semibold text-sm md:text-base shadow-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Inovasi Hijau & Aksi Iklim Sekolah</span>
+                    </div>
+
+                    <h1 class="stagger-2 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.08]">
+                        Resik for <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-600 to-lime-600">School</span>
+                    </h1>
+
+                    <p class="stagger-3 text-lg sm:text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Digitalisasi Bank Sampah Sekolah berbasis <strong>Website & Aplikasi HP</strong>. Mengubah sampah terpilah menjadi tabungan prestasi & jejak karbon positif.
+                    </p>
+
+                    <div class="stagger-4 pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <div class="flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700">
+                            <i data-lucide="globe" class="w-5 h-5 text-emerald-400"></i>
+                            <span class="font-display font-bold text-base md:text-lg tracking-wide">resikforschol.my.id</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white/95 text-emerald-900 px-5 py-3 rounded-2xl shadow-md border border-emerald-200 font-semibold text-sm md:text-base">
+                            <i data-lucide="handshake" class="w-5 h-5 text-teal-600"></i>
+                            <span>Bank Sampah TP2 x Etos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Logo Utama Resik for Schooling -->
+                <div class="lg:col-span-5 stagger-3 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-emerald-500 via-teal-400 to-lime-400 rounded-[2.5rem] blur-2xl opacity-30"></div>
+                        <div class="relative bg-white rounded-[2.25rem] p-7 shadow-2xl border-2 border-emerald-100 text-center">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">OFFICIAL PLATFORM</span>
+                                <span class="flex items-center gap-1.5 text-xs font-bold text-teal-700">
+                                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Web & Mobile
+                                </span>
+                            </div>
+
+                            <!-- Logo Referensi Utama Resolusi Besar -->
+                            <div class="my-2 py-1 flex items-center justify-center">
+                                <svg class="w-64 sm:w-72 h-64 sm:h-72 mx-auto" role="img" aria-label="Logo Resik for Schooling">
+                                    <use href="#resik-schooling-logo"></use>
+                                </svg>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-emerald-800 to-teal-800 rounded-2xl p-4 text-white flex items-center justify-between shadow-lg mt-2">
+                                <div class="text-left">
+                                    <div class="text-xs text-emerald-200">Sinergi Ekosistem</div>
+                                    <div class="font-display font-bold text-sm sm:text-base">Bank Sampah TP2 x Etos</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                                    <i data-lucide="award" class="w-6 h-6 text-lime-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: SHOWCASE TAMPILAN DASHBOARD WEBSITE & APLIKASI HP (NEW!) -->
+        <section class="slide flex items-center justify-center px-4 sm:px-10 md:px-14 pt-16 pb-20" data-duration="13000">
+            <div class="max-w-7xl w-full space-y-5">
+                <div class="text-center max-w-3xl mx-auto space-y-1.5">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-xs sm:text-sm">
+                        <i data-lucide="monitor-smartphone" class="w-4 h-4"></i>
+                        <span>Preview Antarmuka Sistem (Multi-Platform)</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl text-slate-900">
+                        Tampilan Dashboard Web & Aplikasi HP
+                    </h2>
+                    <p class="stagger-2 text-sm sm:text-base md:text-lg text-slate-600">
+                        Terintegrasi real-time antara panel admin pengelola di website dan aplikasi tabungan siswa di smartphone.
+                    </p>
+                </div>
+
+                <!-- Grid Perbandingan Mockup Laptop (Web Dashboard) + HP (Mobile App) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-1">
+
+                    <!-- KIRI (8 Kolom): FRAME BROWSER WEBSITE DASHBOARD -->
+                    <div class="lg:col-span-8 stagger-2">
+                        <div class="bg-slate-900 rounded-2xl p-2 shadow-2xl border border-slate-700">
+                            <!-- Browser Top Bar -->
+                            <div class="flex items-center justify-between px-3 py-2 bg-slate-800 rounded-t-xl border-b border-slate-700">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-slate-900/90 px-3 py-1 rounded-lg text-xs text-slate-300 font-mono border border-slate-700 max-w-xs sm:max-w-md truncate">
+                                    <i data-lucide="lock" class="w-3 h-3 text-emerald-400 shrink-0"></i>
+                                    <span class="truncate">xian0000000.github.io/banksampahtp2Xetos/app/</span>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">WEB ADMIN</span>
+                            </div>
+
+                            <!-- Isi Dashboard Website -->
+                            <div class="bg-slate-50 rounded-b-xl overflow-hidden grid grid-cols-12 min-h-[320px] sm:min-h-[360px] text-left">
+                                <!-- Sidebar Web -->
+                                <div class="hidden sm:flex sm:col-span-3 bg-emerald-950 text-white p-3.5 flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-2 bg-white rounded-xl p-1.5 mb-4">
+                                            <svg class="h-9 w-9 shrink-0" role="img" aria-label="Logo Resik for Schooling">
+                                                <use href="#resik-schooling-logo"></use>
+                                            </svg>
+                                            <span class="font-display font-extrabold text-[11px] text-emerald-950 leading-tight">RESIK<br>TP2 x Etos</span>
+                                        </div>
+                                        <nav class="space-y-1 text-xs">
+                                            <div class="flex items-center gap-2 bg-emerald-600 text-white px-2.5 py-2 rounded-lg font-semibold">
+                                                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Dashboard
+                                            </div>
+                                            <div class="flex items-center gap-2 text-emerald-200 px-2.5 py-2 rounded-lg">
+                                                <i data-lucide="scale" class="w-3.5 h-3.5"></i> Input Setoran
+                                            </div>
+                                            <div class="flex items-center gap-2 text-emerald-200 px-2.5 py-2 rounded-lg">
+                                                <i data-lucide="users" class="w-3.5 h-3.5"></i> Data Nasabah
+                                            </div>
+                                            <div class="flex items-center gap-2 text-emerald-200 px-2.5 py-2 rounded-lg">
+                                                <i data-lucide="recycle" class="w-3.5 h-3.5"></i> Harga Sampah
+                                            </div>
+                                            <div class="flex items-center gap-2 text-emerald-200 px-2.5 py-2 rounded-lg">
+                                                <i data-lucide="file-bar-chart" class="w-3.5 h-3.5"></i> Laporan Iklim
+                                            </div>
+                                        </nav>
+                                    </div>
+                                    <div class="bg-emerald-900/80 p-2.5 rounded-xl border border-emerald-700/60 text-[10px] text-emerald-200">
+                                        <div class="font-bold text-white">Status Sinkronisasi</div>
+                                        <div class="flex items-center gap-1 mt-0.5 text-lime-300">
+                                            <span class="w-2 h-2 rounded-full bg-lime-400"></span> Online Real-Time
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Main Content Web -->
+                                <div class="col-span-12 sm:col-span-9 p-4 space-y-3.5">
+                                    <!-- Top Bar Dashboard -->
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Dashboard Bank Sampah TP2 x Etos</div>
+                                            <div class="text-[11px] text-slate-500">Rekapitulasi Sampah Terpilah & Tabungan Siswa</div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold shadow-sm">+ Setor Baru</span>
+                                    </div>
+
+                                    <!-- 4 KPI Mini Cards -->
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[10px] font-semibold text-slate-500">Total Sampah</div>
+                                            <div class="font-display font-extrabold text-base sm:text-lg text-emerald-700">1.428 Kg</div>
+                                            <div class="text-[10px] text-emerald-600 font-medium">+18% bulan ini</div>
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[10px] font-semibold text-slate-500">Saldo Siswa</div>
+                                            <div class="font-display font-extrabold text-base sm:text-lg text-teal-700">Rp 4,85 Jt</div>
+                                            <div class="text-[10px] text-teal-600 font-medium">342 Nasabah Aktif</div>
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[10px] font-semibold text-slate-500">Reduksi CO₂e</div>
+                                            <div class="font-display font-extrabold text-base sm:text-lg text-lime-700">2.140 Kg</div>
+                                            <div class="text-[10px] text-lime-600 font-medium">Setara 98 Pohon</div>
+                                        </div>
+                                        <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[10px] font-semibold text-slate-500">Kelas Terbaik</div>
+                                            <div class="font-display font-extrabold text-base sm:text-lg text-sky-700">XI IPA 2</div>
+                                            <div class="text-[10px] text-sky-600 font-medium">312 Kg Terpilah</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Grafik & Tabel Ringkas -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                        <!-- Grafik Batang Setoran -->
+                                        <div class="sm:col-span-5 bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[11px] font-bold text-slate-800 mb-2">Komposisi Sampah</div>
+                                            <div class="space-y-2 text-[10px]">
+                                                <div>
+                                                    <div class="flex justify-between font-medium mb-0.5"><span>Plastik PET</span><span class="text-emerald-700 font-bold">45%</span></div>
+                                                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 w-[45%]"></div></div>
+                                                </div>
+                                                <div>
+                                                    <div class="flex justify-between font-medium mb-0.5"><span>Kertas & Kardus</span><span class="text-teal-700 font-bold">35%</span></div>
+                                                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-500 w-[35%]"></div></div>
+                                                </div>
+                                                <div>
+                                                    <div class="flex justify-between font-medium mb-0.5"><span>Kaleng & Logam</span><span class="text-amber-700 font-bold">20%</span></div>
+                                                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 w-[20%]"></div></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tabel Transaksi Terakhir -->
+                                        <div class="sm:col-span-7 bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
+                                            <div class="text-[11px] font-bold text-slate-800 mb-2">Setoran Real-Time Terbaru</div>
+                                            <div class="space-y-1.5 text-[10px]">
+                                                <div class="flex items-center justify-between p-1.5 rounded-lg bg-emerald-50/70">
+                                                    <div><span class="font-bold text-slate-800">Alya Putri (X-3)</span> • Botol PET</div>
+                                                    <span class="font-bold text-emerald-700">2,4 Kg (+Rp 7.200)</span>
+                                                </div>
+                                                <div class="flex items-center justify-between p-1.5 rounded-lg bg-slate-50">
+                                                    <div><span class="font-bold text-slate-800">Rafi Pratama (XI-1)</span> • Kardus</div>
+                                                    <span class="font-bold text-teal-700">4,0 Kg (+Rp 8.000)</span>
+                                                </div>
+                                                <div class="flex items-center justify-between p-1.5 rounded-lg bg-slate-50">
+                                                    <div><span class="font-bold text-slate-800">Nabila Zahra (XII-2)</span> • Kaleng</div>
+                                                    <span class="font-bold text-amber-700">1,2 Kg (+Rp 9.600)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KANAN (4 Kolom): FRAME SMARTPHONE APLIKASI HP SISWA -->
+                    <div class="lg:col-span-4 stagger-4 flex justify-center">
+                        <div class="w-[270px] sm:w-[290px] bg-slate-900 rounded-[2.6rem] p-2.5 shadow-2xl border-4 border-slate-800 relative">
+                            <!-- Notch HP -->
+                            <div class="w-24 h-4 bg-slate-900 rounded-b-xl mx-auto absolute top-2.5 left-1/2 -translate-x-1/2 z-20"></div>
+
+                            <!-- Layar Aplikasi HP -->
+                            <div class="bg-slate-50 rounded-[2.1rem] overflow-hidden text-left pt-5 pb-3 px-3.5 space-y-3 border border-slate-200">
+                                <!-- Header App HP -->
+                                <div class="flex items-center justify-between pt-1">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="h-9 w-9 shrink-0" role="img" aria-label="Logo Resik for Schooling">
+                                            <use href="#resik-schooling-logo"></use>
+                                        </svg>
+                                        <div>
+                                            <div class="text-[10px] text-slate-500 leading-none">Halo, Nasabah</div>
+                                            <div class="font-display font-bold text-xs text-slate-900">Alya Putri • X-3</div>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">HP APP</span>
+                                </div>
+
+                                <!-- Kartu Saldo Tabungan Sampah -->
+                                <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 rounded-2xl p-3.5 text-white shadow-md relative overflow-hidden">
+                                    <div class="text-[10px] text-emerald-100">Total Saldo Tabungan Sampah</div>
+                                    <div class="font-display font-extrabold text-xl tracking-tight mt-0.5">Rp 148.500</div>
+                                    <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/20 text-[10px]">
+                                        <span>Total: <strong>42,5 Kg</strong></span>
+                                        <span class="bg-lime-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full">850 EcoPoin</span>
+                                    </div>
+                                </div>
+
+                                <!-- Menu Cepat Aplikasi HP -->
+                                <div class="grid grid-cols-4 gap-1.5 text-center">
+                                    <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+                                        <div class="w-7 h-7 mx-auto rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-1"><i data-lucide="qr-code" class="w-4 h-4"></i></div>
+                                        <div class="text-[9px] font-bold text-slate-700">QR Saya</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+                                        <div class="w-7 h-7 mx-auto rounded-lg bg-teal-100 text-teal-600 flex items-center justify-center mb-1"><i data-lucide="tags" class="w-4 h-4"></i></div>
+                                        <div class="text-[9px] font-bold text-slate-700">Katalog</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+                                        <div class="w-7 h-7 mx-auto rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center mb-1"><i data-lucide="trophy" class="w-4 h-4"></i></div>
+                                        <div class="text-[9px] font-bold text-slate-700">Ranking</div>
+                                    </div>
+                                    <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+                                        <div class="w-7 h-7 mx-auto rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center mb-1"><i data-lucide="wallet" class="w-4 h-4"></i></div>
+                                        <div class="text-[9px] font-bold text-slate-700">Tarik</div>
+                                    </div>
+                                </div>
+
+                                <!-- Riwayat Aktivitas di HP -->
+                                <div class="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm space-y-1.5">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-[10px] font-bold text-slate-800">Riwayat Setor HP</span>
+                                        <span class="text-[9px] text-emerald-600 font-bold">Lihat Semua</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] py-1 border-b border-slate-100">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="milk" class="w-3.5 h-3.5"></i></span>
+                                            <div><div class="font-bold text-slate-800">Botol Plastik PET</div><div class="text-[9px] text-slate-400">Hari ini • 2,4 Kg</div></div>
+                                        </div>
+                                        <span class="font-bold text-emerald-600">+Rp 7.200</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-[10px] pt-0.5">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="package" class="w-3.5 h-3.5"></i></span>
+                                            <div><div class="font-bold text-slate-800">Kardus Bekas</div><div class="text-[9px] text-slate-400">Kemarin • 3,0 Kg</div></div>
+                                        </div>
+                                        <span class="font-bold text-emerald-600">+Rp 6.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: LATAR BELAKANG & MASALAH -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="10000">
+            <div class="max-w-7xl w-full space-y-8">
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 font-bold text-sm">
+                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                        <span>Tantangan Lingkungan Sekolah</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+                        Mengapa Digitalisasi Bank Sampah Penting?
+                    </h2>
+                    <p class="stagger-2 text-base sm:text-lg md:text-xl text-slate-600">
+                        Pengelolaan sampah konvensional di sekolah sering menghadapi hambatan pencatatan dan rendahnya partisipasi berkelanjutan.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 pt-2">
+                    <!-- Card 1 -->
+                    <div class="stagger-2 glass-card rounded-3xl p-7 shadow-xl border-t-4 border-amber-500 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                                <i data-lucide="trash-2" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl md:text-2xl text-slate-900 mb-3">Timbulan Sampah Harian Tinggi</h3>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Aktivitas kantin dan kelas menghasilkan sampah plastik, kertas, dan organik setiap hari yang berisiko berakhir di TPA tanpa pemilahan.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center gap-2 text-amber-700 font-semibold text-sm">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                            <span>Meningkatkan emisi gas metana (CH₄)</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="stagger-3 glass-card rounded-3xl p-7 shadow-xl border-t-4 border-orange-500 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-5">
+                                <i data-lucide="book-x" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl md:text-2xl text-slate-900 mb-3">Pencatatan Manual & Rawan Hilang</h3>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Buku tabungan fisik mudah rusak, rekapitulasi berat sampah memakan waktu lama, dan sulit melacak riwayat kontribusi tiap siswa.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center gap-2 text-orange-700 font-semibold text-sm">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Kurang efisien bagi pengurus & guru</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="stagger-4 glass-card rounded-3xl p-7 shadow-xl border-t-4 border-rose-500 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-5">
+                                <i data-lucide="eye-off" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl md:text-2xl text-slate-900 mb-3">Dampak Iklim Tidak Terukur</h3>
+                            <p class="text-slate-600 text-base leading-relaxed">
+                                Siswa belum melihat secara visual seberapa besar aksi memilah sampah mereka berkontribusi terhadap pengurangan jejak karbon sekolah.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center gap-2 text-rose-700 font-semibold text-sm">
+                            <i data-lucide="trending-down" class="w-4 h-4"></i>
+                            <span>Motivasi jangka panjang perlu dipicu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: SOLUSI INOVATIF (EKOSISTEM) -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="10000">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 border border-teal-300 text-teal-800 font-bold text-sm">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                        <span>Solusi Terpadu</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 leading-tight">
+                        Ekosistem <span class="text-emerald-600">Resik for School</span> & Bank Sampah TP2 x Etos
+                    </h2>
+                    <p class="stagger-3 text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
+                        Platform web aplikasi ringan, cepat, dan mudah diakses dari perangkat apa pun untuk menghubungkan <strong>Siswa</strong>, <strong>Pengelola Bank Sampah</strong>, dan <strong>Pihak Sekolah</strong> dalam satu ekosistem sirkular.
+                    </p>
+
+                    <div class="stagger-4 space-y-3 pt-2">
+                        <div class="flex items-center gap-4 glass-card p-4 rounded-2xl">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-slate-900">Berbasis Web Modern (Tanpa Ribet Instalasi)</div>
+                                <div class="text-sm text-slate-600">Langsung akses melalui browser di HP maupun laptop sekolah.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 glass-card p-4 rounded-2xl">
+                            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-display font-bold text-slate-900">Sinergi Bank Sampah TP2 x Etos</div>
+                                <div class="text-sm text-slate-600">Standarisasi kategori sampah terpilah dan nilai ekonomis yang transparan.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagram Ekosistem + Preview Layar HP Penimbangan -->
+                <div class="lg:col-span-6 stagger-3">
+                    <div class="glass-card rounded-[2rem] p-6 sm:p-7 shadow-2xl border border-emerald-200 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">Arsitektur Ekonomi Sirkular</span>
+                            <svg class="h-11 w-11 shrink-0" role="img" aria-label="Logo Resik for Schooling">
+                                <use href="#resik-schooling-logo"></use>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                                    <i data-lucide="users" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-slate-900">1. Siswa & Kelas</h4>
+                                <p class="text-xs text-slate-500 mt-1">Memilah & menyetor sampah bernilai guna via aplikasi HP</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mb-3">
+                                    <i data-lucide="qr-code" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-slate-900">2. Aplikasi Resik</h4>
+                                <p class="text-xs text-slate-500 mt-1">Input digital berat, jenis & poin otomatis terhubung ke web</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-lime-100 text-lime-700 flex items-center justify-center mb-3">
+                                    <i data-lucide="wallet" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-slate-900">3. Tabungan & Reward</h4>
+                                <p class="text-xs text-slate-500 mt-1">Saldo tabungan siswa & klasemen kelas real-time</p>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-center">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-3">
+                                    <i data-lucide="globe-2" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-slate-900">4. Laporan Dampak Iklim</h4>
+                                <p class="text-xs text-slate-500 mt-1">Dashboard analitik reduksi sampah & emisi CO₂e</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: FITUR UTAMA APLIKASI -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="11000">
+            <div class="max-w-7xl w-full space-y-8">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold text-sm">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Kapabilitas Platform</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+                        Fitur Utama Resik for School
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Fitur 1 -->
+                    <div class="stagger-1 glass-card rounded-3xl p-6 shadow-xl hover:-translate-y-1 transition-transform border border-emerald-100">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center shadow-lg mb-5">
+                            <i data-lucide="clipboard-check" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Pencatatan Setoran Digital</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Input transaksi setoran sampah berdasarkan kategori (Plastik PET, Kertas/Kardus, Logam, Kaca) secara cepat dan akurat.
+                        </p>
+                    </div>
+
+                    <!-- Fitur 2 -->
+                    <div class="stagger-2 glass-card rounded-3xl p-6 shadow-xl hover:-translate-y-1 transition-transform border border-teal-100">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white flex items-center justify-center shadow-lg mb-5">
+                            <i data-lucide="piggy-bank" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Konversi Poin & Tabungan Siswa</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Setiap kilogram sampah terpilah otomatis terkonversi menjadi saldo tabungan siswa maupun poin penghargaan ramah lingkungan.
+                        </p>
+                    </div>
+
+                    <!-- Fitur 3 -->
+                    <div class="stagger-3 glass-card rounded-3xl p-6 shadow-xl hover:-translate-y-1 transition-transform border border-lime-100">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-lime-500 to-green-600 text-white flex items-center justify-center shadow-lg mb-5">
+                            <i data-lucide="sprout" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Monitoring Dampak & Jejak Karbon</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Menghitung estimasi pengurangan emisi karbon (CO₂e) dari sampah yang berhasil diselamatkan agar tidak berakhir di TPA.
+                        </p>
+                    </div>
+
+                    <!-- Fitur 4 -->
+                    <div class="stagger-4 glass-card rounded-3xl p-6 shadow-xl hover:-translate-y-1 transition-transform border border-sky-100">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-lg mb-5">
+                            <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Dashboard Admin & Transparansi</h3>
+                        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                            Rekapitulasi data real-time untuk guru, pengelola Bank Sampah TP2 x Etos, dan pelaporan program Adiwiyata sekolah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: ALUR KERJA / CARA PENGGUNAAN -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="10000">
+            <div class="max-w-7xl w-full space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-2">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 border border-teal-300 text-teal-800 font-bold text-sm">
+                        <i data-lucide="workflow" class="w-4 h-4"></i>
+                        <span>Mudah & Praktis</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900">
+                        4 Langkah Mudah Menggunakan Aplikasi
+                    </h2>
+                    <p class="stagger-2 text-base sm:text-lg text-slate-600">
+                        Dirancang intuitif agar mudah digunakan oleh siswa maupun kader Bank Sampah sekolah.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+                    <!-- Step 1 -->
+                    <div class="stagger-1 glass-card rounded-3xl p-6 shadow-xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-emerald-600 text-white font-display font-extrabold flex items-center justify-center text-lg shadow">1</span>
+                            <i data-lucide="package-check" class="w-8 h-8 text-emerald-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Pilah Sampah</h3>
+                        <p class="text-slate-600 text-sm md:text-base">
+                            Siswa memilah sampah dari rumah atau lingkungan sekolah (botol plastik, kertas, kaleng, kardus) dalam keadaan bersih.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="stagger-2 glass-card rounded-3xl p-6 shadow-xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-teal-600 text-white font-display font-extrabold flex items-center justify-center text-lg shadow">2</span>
+                            <i data-lucide="scale" class="w-8 h-8 text-teal-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Timbang & Setor</h3>
+                        <p class="text-slate-600 text-sm md:text-base">
+                            Bawa ke pos Bank Sampah TP2 x Etos sekolah pada jadwal operasional untuk ditimbang oleh petugas/kader.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="stagger-3 glass-card rounded-3xl p-6 shadow-xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-lime-600 text-white font-display font-extrabold flex items-center justify-center text-lg shadow">3</span>
+                            <i data-lucide="smartphone-nfc" class="w-8 h-8 text-lime-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Input di Resik App</h3>
+                        <p class="text-slate-600 text-sm md:text-base">
+                            Petugas memilih akun siswa, memasukkan jenis dan berat sampah di aplikasi <strong>resikforschol.my.id</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="stagger-4 glass-card rounded-3xl p-6 shadow-xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-full bg-sky-600 text-white font-display font-extrabold flex items-center justify-center text-lg shadow">4</span>
+                            <i data-lucide="trending-up" class="w-8 h-8 text-sky-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Pantau Saldo & Dampak</h3>
+                        <p class="text-slate-600 text-sm md:text-base">
+                            Saldo tabungan bertambah seketika, dan kontribusi pengurangan emisi karbon sekolah langsung tercatat!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: DAMPAK & MANFAAT NYATA -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="10000">
+            <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lime-100 border border-lime-300 text-lime-800 font-bold text-sm">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>Aksi Iklim Nyata</span>
+                    </div>
+                    <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 leading-tight">
+                        Dampak Bagi Sekolah & Bumi Kita
+                    </h2>
+                    <p class="stagger-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+                        Menjadikan sekolah sebagai laboratorium hidup ekonomi sirkular dan literasi perubahan iklim bagi generasi muda Indonesia.
+                    </p>
+                    <div class="stagger-4 p-5 rounded-2xl bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-xl">
+                        <div class="flex items-center gap-3 mb-2">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-lime-400"></i>
+                            <span class="font-display font-bold text-lg">Selaras Program Nasional</span>
+                        </div>
+                        <p class="text-sm text-emerald-100">
+                            Mendukung Gerakan Peduli dan Berbudaya Lingkungan Hidup di Sekolah (PBLHS / Adiwiyata) serta target pengurangan sampah nasional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="stagger-1 glass-card p-6 rounded-3xl shadow-lg border-l-4 border-emerald-500">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Edukasi & Literasi Finansial</h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            Melatih siswa menabung sejak dini dari hasil upaya menjaga kebersihan lingkungan mereka sendiri.
+                        </p>
+                    </div>
+
+                    <div class="stagger-2 glass-card p-6 rounded-3xl shadow-lg border-l-4 border-teal-500">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center mb-4">
+                            <i data-lucide="cloud-rain-wind" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Mitigasi Perubahan Iklim</h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            Mengurangi volume sampah ke TPA dan mencegah pembakaran sampah terbuka yang menghasilkan emisi karbon berbahaya.
+                        </p>
+                    </div>
+
+                    <div class="stagger-3 glass-card p-6 rounded-3xl shadow-lg border-l-4 border-lime-500">
+                        <div class="w-12 h-12 rounded-xl bg-lime-100 text-lime-700 flex items-center justify-center mb-4">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Tata Kelola Akuntabel</h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            Data terstruktur mempermudah evaluasi bulanan komite sekolah, kepala sekolah, dan mitra daur ulang.
+                        </p>
+                    </div>
+
+                    <div class="stagger-4 glass-card p-6 rounded-3xl shadow-lg border-l-4 border-sky-500">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Budaya Gotong Royong Hijau</h3>
+                        <p class="text-sm md:text-base text-slate-600">
+                            Membangun kompetisi positif antar kelas dalam menjaga kebersihan dan mengumpulkan poin daur ulang terbanyak.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: CALL TO ACTION & QR CODE -->
+        <section class="slide flex items-center justify-center px-6 md:px-16 pt-16 pb-20" data-duration="12000">
+            <div class="max-w-6xl w-full glass-card rounded-[2.5rem] p-8 sm:p-12 shadow-2xl border-2 border-emerald-200/80 relative overflow-hidden">
+                <!-- Dekorasi sudut -->
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-emerald-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-bold text-sm shadow">
+                            <i data-lucide="scan-line" class="w-4 h-4"></i>
+                            <span>Coba Langsung Sekarang di Booth ICCF!</span>
+                        </div>
+
+                        <h2 class="stagger-2 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-slate-900 leading-tight">
+                            Mari Wujudkan Sekolah Bebas Sampah Bersama!
+                        </h2>
+
+                        <p class="stagger-3 text-base sm:text-lg md:text-xl text-slate-600">
+                            Scan QR Code di samping menggunakan kamera ponsel Anda untuk menjelajahi aplikasi <strong>Resik for School</strong> dan ekosistem <strong>Bank Sampah TP2 x Etos</strong>.
+                        </p>
+
+                        <!-- URL Box dengan Tombol Salin -->
+                        <div class="stagger-4 space-y-3 pt-2">
+                            <div class="flex flex-col sm:flex-row items-center gap-3 bg-emerald-50 border-2 border-emerald-300 p-3 rounded-2xl">
+                                <div class="flex items-center gap-3 px-2 flex-1">
+                                    <i data-lucide="link" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                                    <span id="appUrlText" class="font-display font-bold text-lg sm:text-xl text-emerald-950 select-all">https://resikforschol.my.id</span>
+                                </div>
+                                <button onclick="copyAppUrl()" class="w-full sm:w-auto px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span id="copyBtnText">Salin Link</span>
+                                </button>
+                            </div>
+
+                            <div class="text-xs sm:text-sm text-slate-500 flex items-center justify-center lg:justify-start gap-2">
+                                <i data-lucide="external-link" class="w-4 h-4 text-teal-600"></i>
+                                <span>Terhubung dengan: <strong class="text-slate-700">xian0000000.github.io/banksampahtp2Xetos/app/</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- QR Code Card dengan Logo Referensi -->
+                    <div class="lg:col-span-5 stagger-3 flex flex-col items-center justify-center">
+                        <div class="bg-white p-6 rounded-3xl shadow-xl border-2 border-emerald-500 text-center relative">
+                            <svg class="h-20 w-20 mx-auto mb-1" role="img" aria-label="Logo Resik for Schooling">
+                                <use href="#resik-schooling-logo"></use>
+                            </svg>
+                            <div class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 mb-2">SCAN UNTUK AKSES APLIKASI</div>
+                            <!-- Container QR Code -->
+                            <div id="qrcode" class="p-3 bg-white rounded-2xl inline-block border border-slate-100 shadow-inner"></div>
+                            <div class="mt-3 font-display font-bold text-slate-900 text-base">resikforschol.my.id</div>
+                            <div class="text-xs text-slate-500">Resik for School • TP2 x Etos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FLOATING CONTROL BAR (NAVIGASI, AUTO-PLAY, FULLSCREEN)
+         ===================================================================== -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 sm:gap-3 glass-card px-4 py-2.5 rounded-full shadow-2xl border border-white/80">
+        <!-- Prev Button -->
+        <button id="prevBtn" title="Slide Sebelumnya (Panah Kiri)" class="p-2.5 rounded-full hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition active:scale-95">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Play / Pause Auto-Loop -->
+        <button id="playPauseBtn" title="Jeda / Putar Otomatis (Spasi)" class="flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow transition active:scale-95">
+            <i id="playPauseIcon" data-lucide="pause" class="w-4 h-4"></i>
+            <span id="playPauseLabel">Auto-Play</span>
+        </button>
+
+        <!-- Dots Indicator -->
+        <div id="dotsContainer" class="hidden md:flex items-center gap-1.5 px-2">
+            <!-- Dots di-generate oleh JS -->
+        </div>
+
+        <!-- Next Button -->
+        <button id="nextBtn" title="Slide Berikutnya (Panah Kanan)" class="p-2.5 rounded-full hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition active:scale-95">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <div class="w-px h-6 bg-slate-300 mx-1"></div>
+
+        <!-- Fullscreen Button (Sangat berguna untuk layar TV Booth) -->
+        <button id="fullscreenBtn" title="Layar Penuh TV Booth" class="p-2.5 rounded-full hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition active:scale-95">
+            <i id="fullscreenIcon" data-lucide="maximize" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Notifikasi Toast Non-Blocking (Pengganti alert) -->
+    <div id="toastNotification" class="fixed top-20 right-6 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toastMessage">Tautan berhasil disalin!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA SLIDESHOW, AUTO-PLAY, QR CODE & INTERAKSI
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Inisialisasi Ikon Lucide
+            lucide.createIcons();
+
+            // 2. Generate QR Code Asli untuk resikforschol.my.id
+            try {
+                new QRCode(document.getElementById("qrcode"), {
+                    text: "https://resikforschol.my.id",
+                    width: 190,
+                    height: 190,
+                    colorDark : "#064e3b",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                console.error("Gagal membuat QR Code:", e);
+            }
+
+            // 3. Variabel & State Presentasi
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            let currentIndex = 0;
+            let isPlaying = true;
+            let elapsed = 0;
+            const tickInterval = 50; // update progress bar setiap 50ms
+            let timer = null;
+
+            const progressBar = document.getElementById('progressBar');
+            const currentSlideNumEl = document.getElementById('currentSlideNum');
+            const totalSlideNumEl = document.getElementById('totalSlideNum');
+            const dotsContainer = document.getElementById('dotsContainer');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playPauseLabel = document.getElementById('playPauseLabel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+            totalSlideNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+            // Buat indikator titik (dots)
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-7 bg-emerald-600' : 'w-2.5 bg-slate-300 hover:bg-emerald-400'}`;
+                dot.setAttribute('aria-label', `Ke slide ${idx + 1}`);
+                dot.addEventListener('click', () => goToSlide(idx));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll('button');
+
+            // Fungsi berpindah slide
+            function goToSlide(index) {
+                // Loop melingkar (0 -> total-1 -> 0)
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+
+                slides[currentIndex].classList.remove('active');
+                currentIndex = index;
+                slides[currentIndex].classList.add('active');
+
+                // Update nomor slide
+                currentSlideNumEl.textContent = String(currentIndex + 1).padStart(2, '0');
+
+                // Update dots
+                dots.forEach((dot, idx) => {
+                    if (idx === currentIndex) {
+                        dot.className = 'h-2.5 w-7 rounded-full bg-emerald-600 transition-all duration-300';
+                    } else {
+                        dot.className = 'h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-emerald-400 transition-all duration-300';
+                    }
+                });
+
+                // Reset progress waktu
+                elapsed = 0;
+                progressBar.style.width = '0%';
+            }
+
+            // Fungsi Loop Auto-Play
+            function startAutoPlayLoop() {
+                if (timer) clearInterval(timer);
+                timer = setInterval(() => {
+                    if (!isPlaying) return;
+
+                    const currentDuration = parseInt(slides[currentIndex].getAttribute('data-duration')) || 10000;
+                    elapsed += tickInterval;
+
+                    const percentage = Math.min((elapsed / currentDuration) * 100, 100);
+                    progressBar.style.width = `${percentage}%`;
+
+                    if (elapsed >= currentDuration) {
+                        goToSlide(currentIndex + 1);
+                    }
+                }, tickInterval);
+            }
+
+            // Toggle Play / Pause
+            function togglePlayPause() {
+                isPlaying = !isPlaying;
+                if (isPlaying) {
+                    playPauseBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+                    playPauseBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+                    playPauseBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Auto-Play</span>`;
+                } else {
+                    playPauseBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                    playPauseBtn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+                    playPauseBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Dijeda</span>`;
+                }
+                lucide.createIcons();
+            }
+
+            // Event Listeners Kontrol
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+            playPauseBtn.addEventListener('click', togglePlayPause);
+
+            // Kontrol Keyboard (Panah Kiri/Kanan & Spasi)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    goToSlide(currentIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    goToSlide(currentIndex - 1);
+                } else if (e.key === ' ') {
+                    e.preventDefault();
+                    togglePlayPause();
+                }
+            });
+
+            // Kontrol Swipe Layar Sentuh (Touch Support)
+            let touchStartX = 0;
+            let touchEndX = 0;
+            document.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            document.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) {
+                    goToSlide(currentIndex + 1);
+                } else if (touchEndX - touchStartX > 50) {
+                    goToSlide(currentIndex - 1);
+                }
+            }, { passive: true });
+
+            // Fullscreen Toggle untuk TV Booth
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {
+                        showToast("Tekan F11 pada keyboard untuk mode layar penuh.");
+                    });
+                } else {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    }
+                }
+            });
+
+            document.addEventListener('fullscreenchange', () => {
+                if (document.fullscreenElement) {
+                    fullscreenBtn.innerHTML = `<i data-lucide="minimize" class="w-5 h-5"></i>`;
+                } else {
+                    fullscreenBtn.innerHTML = `<i data-lucide="maximize" class="w-5 h-5"></i>`;
+                }
+                lucide.createIcons();
+            });
+
+            // Mulai loop otomatis saat halaman dimuat
+            startAutoPlayLoop();
+        });
+
+        // Fungsi Salin URL (menggunakan execCommand sesuai standar kompatibilitas iframe)
+        function copyAppUrl() {
+            const urlText = "https://resikforschol.my.id";
+            const tempInput = document.createElement("input");
+            tempInput.value = urlText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById("copyBtnText");
+            btnText.textContent = "Tersalin!";
+            showToast("Link resikforschol.my.id berhasil disalin!");
+
+            setTimeout(() => {
+                btnText.textContent = "Salin Link";
+            }, 2500);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotification");
+            const toastMsg = document.getElementById("toastMessage");
+            toastMsg.textContent = msg;
+            toast.classList.remove("translate-x-full", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-x-full", "opacity-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
